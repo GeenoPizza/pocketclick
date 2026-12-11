@@ -43,10 +43,18 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
   backdrop-filter: blur(16px);
   position: relative; z-index: 10;
 }
-.topbar-left .brand { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--faint); }
-.topbar-left .brand a { color: #888; text-decoration: none; transition: color .2s; }
-.topbar-left .brand a:hover { color: #ccc; }
-.topbar-left .app-name { font-size: 17px; font-weight: 700; color: #d0d0d0; margin-top: 2px; }
+.topbar-left { display: flex; align-items: center; min-width: 0; }
+.brand-lockup { display: inline-flex; align-items: center; gap: 9px; color: #f7f9fc; text-decoration: none; min-width: 0; }
+.brand-lockup img { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+.topbar-left .app-name { font-size: 29px; line-height: 1; font-weight: 400; letter-spacing: -.065em; color: #f7f9fc; white-space: nowrap; }
+.topbar-left .app-name .brand-pocket { font-weight: 800; background: linear-gradient(100deg,#35e0c1 5%,#49a8ff 55%,#a78bfa 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media(max-width:380px) {
+  .topbar { padding-left: 12px; padding-right: 12px; }
+  .brand-lockup { gap: 7px; }
+  .brand-lockup img { width: 32px; height: 32px; }
+  .topbar-left .app-name { font-size: 25px; }
+  .tab-btn { padding-left: 11px; padding-right: 11px; }
+}
 .tab-btns { display: flex; gap: 3px; background: rgba(255,255,255,.06); border-radius: 22px; padding: 3px; }
 .tab-btn { padding: 6px 16px; border-radius: 18px; border: none; background: transparent; color: #aaa; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s; font-family: inherit; }
 .tab-btn.active { background: rgba(255,255,255,.14); color: #fff; }
@@ -370,9 +378,9 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 
 .empty-state { text-align: center; padding: 40px 16px; color: #999; font-size: 14px; line-height: 2; }
 
-.footer-link { text-align: center; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: #666; padding: 4px 8px 0; flex-shrink: 0; }
-.footer-link a { color: #888; text-decoration: none; transition: color .2s; }
-.footer-link a:hover { color: #ddd; }
+.footer-link { border-top: 1px solid rgba(255,255,255,.09); padding: 18px 8px calc(8px + var(--safe-bottom)); text-align: center; margin-top: 4px; font-size: 12px; letter-spacing: 0; color: #778292; text-transform: none; flex-shrink: 0; }
+.footer-link a { color: #aeb8c7; text-decoration: none; transition: color .2s; }
+.footer-link a:hover { color: #35e0c1; }
 
 /* ── EDIT MODAL ── */
 .modal-backdrop {
@@ -569,8 +577,10 @@ html.low-perf .stage-bpm-num {
   <!-- TOPBAR -->
   <div class="topbar">
     <div class="topbar-left">
-      <div class="brand"><a href="https://www.batterista.online/abcd" target="_blank" rel="noopener">ABCD method:click</a></div>
-      <div class="app-name">Pocket Click</div>
+      <a class="brand-lockup" href="https://www.batterista.online" target="_blank" rel="noopener" aria-label="Batterista Online">
+        <img src="https://d1yei2z3i6k35z.cloudfront.net/11429636/698daa5c1a7f6_BO_logo_2022_transp.png" alt="Batterista Online">
+        <div class="app-name"><span class="brand-pocket">Pocket</span> Click</div>
+      </a>
     </div>
     <div class="tab-btns">
       <button class="tab-btn active" id="tabMet">Click</button>
@@ -675,7 +685,7 @@ html.low-perf .stage-bpm-num {
       </div>
     </div>
 
-    <div class="footer-link"><a href="https://www.batterista.online" target="_blank" rel="noopener">batterista.online</a></div>
+    <div class="footer-link">Pocket Click - uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" rel="noopener">Batterista Online</a></div>
 
   </div>
 
