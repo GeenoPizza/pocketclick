@@ -86,7 +86,7 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   cursor: pointer; user-select: none;
   transition: border-color .3s, box-shadow .1s;
-  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  box-shadow: 0 4px 14px rgba(0,0,0,.28);
 }
 .side-circle:hover { border-color: rgba(255,255,255,.2); }
 .side-circle-label {
@@ -107,9 +107,7 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   cursor: pointer; user-select: none;
   transition: border-color .5s, box-shadow .1s;
-  box-shadow: 0 18px 55px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
-  will-change: box-shadow;
-  transform: translateZ(0);
+  box-shadow: 0 8px 24px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.06);
 }
 .circle:hover { border-color: rgba(255,255,255,.22); }
 .circle.flash {
@@ -161,10 +159,8 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
   background: radial-gradient(circle at 38% 33%, rgba(255,255,255,0.06), #050505 58%);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   transition: border-color .5s, box-shadow .1s;
-  box-shadow: 0 0 60px rgba(0,0,0,.8);
+  box-shadow: 0 8px 28px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.05);
   cursor: pointer; user-select: none;
-  will-change: box-shadow;
-  transform: translateZ(0);
 }
 .stage-big-circle.flash {
   box-shadow: 0 0 0 3px var(--accent), 0 0 50px var(--accent), 0 0 100px var(--accent-soft);
@@ -490,13 +486,6 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
             radial-gradient on circles, CSS variable transitions.
    Keeps:   all layout, colors, typography, functionality.
    ═══════════════════════════════════════════════════════════════ */
-
-/* GPU layer hint for the circle — promotes it to its own layer so
-   flash box-shadow changes don't repaint the whole page */
-.circle, .stage-big-circle {
-  will-change: box-shadow;
-  transform: translateZ(0);
-}
 
 /* LOW PERF overrides */
 html.low-perf .topbar {
