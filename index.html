@@ -111,7 +111,8 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
 }
 .circle:hover { border-color: rgba(255,255,255,.22); }
 .circle.flash {
-  box-shadow: 0 0 0 2px var(--accent), 0 0 36px var(--accent), 0 0 72px var(--accent-soft), 0 18px 55px rgba(0,0,0,.5);
+  border-color: var(--accent);
+  box-shadow: 0 0 22px var(--accent-soft);
 }
 .bpm-num { font-size: 62px; font-weight: 700; line-height: 1; color: var(--accent); transition: color .5s; letter-spacing: 0; text-align: center; font-feature-settings: "tnum" 1; font-variant-numeric: tabular-nums; }
 .bpm-lbl { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #666; margin-top: 5px; }
@@ -120,7 +121,7 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
 
 /* ── TAP TEMPO CIRCLE ── */
 .tap-circle.tap-flash {
-  box-shadow: 0 0 0 2px var(--accent), 0 0 24px var(--accent), 0 8px 24px rgba(0,0,0,.4);
+  box-shadow: 0 0 16px var(--accent-soft);
   border-color: var(--accent);
 }
 .tap-label {
@@ -163,7 +164,8 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
   cursor: pointer; user-select: none;
 }
 .stage-big-circle.flash {
-  box-shadow: 0 0 0 3px var(--accent), 0 0 50px var(--accent), 0 0 100px var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: 0 0 26px var(--accent-soft);
 }
 .stage-bpm-num { font-size: 78px; font-weight: 700; color: var(--accent); transition: color .5s; letter-spacing: 0; line-height: 1; text-align: center; font-feature-settings: "tnum" 1; font-variant-numeric: tabular-nums; }
 .stage-bpm-lbl { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #888; margin-top: 6px; }
@@ -499,7 +501,8 @@ html.low-perf .circle {
   transition: none !important;
 }
 html.low-perf .circle.flash {
-  box-shadow: 0 0 0 3px var(--accent) !important;  /* simple ring, no blur */
+  border-color: var(--accent) !important;
+  box-shadow: none !important;
 }
 html.low-perf .stage-big-circle {
   background: #080909 !important;
@@ -507,7 +510,8 @@ html.low-perf .stage-big-circle {
   transition: none !important;
 }
 html.low-perf .stage-big-circle.flash {
-  box-shadow: 0 0 0 4px var(--accent) !important;
+  border-color: var(--accent) !important;
+  box-shadow: none !important;
 }
 html.low-perf .side-circle {
   background: #0c0d0f !important;
