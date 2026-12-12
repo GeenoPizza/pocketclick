@@ -81,7 +81,7 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
   position: absolute;
   top: 50%; transform: translateY(-50%);
   width: 80px; height: 80px; border-radius: 50%;
-  border: 6px solid rgba(255,255,255,.1);
+  border: 0;
   background: radial-gradient(circle at 38% 33%, rgba(255,255,255,0.05), #0c0d0f 60%);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   cursor: pointer; user-select: none;
@@ -102,12 +102,12 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
 .stage-circle:hover .side-circle-label { color: #ccc; }
 .circle {
   width: 190px; height: 190px; border-radius: 50%;
-  border: 10px solid rgba(255,255,255,.13);
+  border: 0;
   background: radial-gradient(circle at 38% 33%, rgba(255,255,255,0.07), #0c0d0f 58%);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   cursor: pointer; user-select: none;
   transition: border-color .5s, box-shadow .1s;
-  box-shadow: 0 8px 24px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.06);
+  box-shadow: 0 8px 24px rgba(0,0,0,.32);
 }
 .circle:hover { border-color: rgba(255,255,255,.22); }
 .circle.flash {
@@ -156,11 +156,11 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
 /* Big circle in stage mode */
 .stage-big-circle {
   width: 240px; height: 240px; border-radius: 50%;
-  border: 10px solid rgba(255,255,255,.1);
+  border: 0;
   background: radial-gradient(circle at 38% 33%, rgba(255,255,255,0.06), #050505 58%);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   transition: border-color .5s, box-shadow .1s;
-  box-shadow: 0 8px 28px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.05);
+  box-shadow: 0 8px 28px rgba(0,0,0,.38);
   cursor: pointer; user-select: none;
 }
 .stage-big-circle.flash {
