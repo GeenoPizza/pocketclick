@@ -81,12 +81,12 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
   position: absolute;
   top: 50%; transform: translateY(-50%);
   width: 80px; height: 80px; border-radius: 50%;
-  border: 0;
+  border: 6px solid rgba(255,255,255,.1);
   background: radial-gradient(circle at 38% 33%, rgba(255,255,255,0.05), #0c0d0f 60%);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   cursor: pointer; user-select: none;
   transition: border-color .3s, box-shadow .1s;
-  box-shadow: 0 4px 14px rgba(0,0,0,.28);
+  box-shadow: none;
 }
 .side-circle:hover { border-color: rgba(255,255,255,.2); }
 .side-circle-label {
@@ -102,17 +102,17 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
 .stage-circle:hover .side-circle-label { color: #ccc; }
 .circle {
   width: 190px; height: 190px; border-radius: 50%;
-  border: 0;
+  border: 10px solid rgba(255,255,255,.13);
   background: radial-gradient(circle at 38% 33%, rgba(255,255,255,0.07), #0c0d0f 58%);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   cursor: pointer; user-select: none;
   transition: border-color .5s, box-shadow .1s;
-  box-shadow: 0 8px 24px rgba(0,0,0,.32);
+  box-shadow: none;
 }
 .circle:hover { border-color: rgba(255,255,255,.22); }
 .circle.flash {
   border-color: var(--accent);
-  box-shadow: 0 0 22px var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent), 0 0 36px var(--accent), 0 0 72px var(--accent-soft), 0 18px 55px rgba(0,0,0,.5);
 }
 .bpm-num { font-size: 62px; font-weight: 700; line-height: 1; color: var(--accent); transition: color .5s; letter-spacing: 0; text-align: center; font-feature-settings: "tnum" 1; font-variant-numeric: tabular-nums; }
 .bpm-lbl { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #666; margin-top: 5px; }
@@ -121,7 +121,7 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
 
 /* ── TAP TEMPO CIRCLE ── */
 .tap-circle.tap-flash {
-  box-shadow: 0 0 16px var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent), 0 0 24px var(--accent), 0 8px 24px rgba(0,0,0,.4);
   border-color: var(--accent);
 }
 .tap-label {
@@ -156,16 +156,16 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
 /* Big circle in stage mode */
 .stage-big-circle {
   width: 240px; height: 240px; border-radius: 50%;
-  border: 0;
+  border: 10px solid rgba(255,255,255,.1);
   background: radial-gradient(circle at 38% 33%, rgba(255,255,255,0.06), #050505 58%);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   transition: border-color .5s, box-shadow .1s;
-  box-shadow: 0 8px 28px rgba(0,0,0,.38);
+  box-shadow: none;
   cursor: pointer; user-select: none;
 }
 .stage-big-circle.flash {
   border-color: var(--accent);
-  box-shadow: 0 0 26px var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--accent), 0 0 50px var(--accent), 0 0 100px var(--accent-soft);
 }
 .stage-bpm-num { font-size: 78px; font-weight: 700; color: var(--accent); transition: color .5s; letter-spacing: 0; line-height: 1; text-align: center; font-feature-settings: "tnum" 1; font-variant-numeric: tabular-nums; }
 .stage-bpm-lbl { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #888; margin-top: 6px; }
