@@ -169,6 +169,24 @@ html, body { height: 100%; background:radial-gradient(ellipse at 50% -18%,rgba(7
 }
 .stage-bpm-num { font-size: 78px; font-weight: 700; color: var(--accent); transition: color .5s; letter-spacing: 0; line-height: 1; text-align: center; font-feature-settings: "tnum" 1; font-variant-numeric: tabular-nums; }
 .stage-bpm-lbl { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #888; margin-top: 6px; }
+.stage-tempo-wrap {
+  display: flex; align-items: center; justify-content: center;
+  gap: 22px;
+}
+.stage-tempo-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.07);
+  color: #bbb; font-size: 24px; font-weight: 300; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; user-select: none; flex-shrink: 0;
+  transition: background .15s, border-color .15s, color .15s, transform .15s;
+  font-family: inherit;
+}
+.stage-tempo-btn:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.32); color: #fff; }
+.stage-tempo-btn:active { transform: scale(.9); }
+.stage-tempo-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
 
 /* Song nav bar in stage mode */
 .stage-nav {
@@ -762,9 +780,13 @@ html.low-perf .stage-bpm-num {
       </svg>
     </button>
 
-    <div class="stage-big-circle" id="stageBigCircle">
-      <div class="stage-bpm-num" id="stageBpmNum">100</div>
-      <div class="stage-bpm-lbl">BPM</div>
+    <div class="stage-tempo-wrap">
+      <button class="stage-tempo-btn" id="stageBpmMinus" aria-label="Diminuisci tempo">−</button>
+      <div class="stage-big-circle" id="stageBigCircle">
+        <div class="stage-bpm-num" id="stageBpmNum">100</div>
+        <div class="stage-bpm-lbl">BPM</div>
+      </div>
+      <button class="stage-tempo-btn" id="stageBpmPlus" aria-label="Aumenta tempo">+</button>
     </div>
 
     <div class="stage-nav" id="stageNav">
@@ -1560,6 +1582,10 @@ html.low-perf .stage-bpm-num {
     if (el) el.addEventListener('pointerdown', primeAudio, { passive: true });
   });
   const stageBpmNum     = document.getElementById('stageBpmNum');
+  const stageBpmMinus   = document.getElementById('stageBpmMinus');
+  const stageBpmPlus    = document.getElementById('stageBpmPlus');
+  stageBpmMinus.addEventListener('click', () => updateBPMDisplay(bpm - 1));
+  stageBpmPlus.addEventListener('click',  () => updateBPMDisplay(bpm + 1));
   const stageSongName   = document.getElementById('stageSongName');
   const stageBandName   = document.getElementById('stageBandName');
   const stageSongBpm    = document.getElementById('stageSongBpm');
