@@ -933,8 +933,28 @@ html.low-perf .stage-bpm-num {
     }
     timerId = setTimeout(scheduler, 100);
   }
-  function startMet() { if (!ensureAudio()) return; if (audioCtx.state === 'suspended') audioCtx.resume(); noteN = 0; nextT = audioCtx.currentTime; scheduler(); }
+  function startMet() {
+    if (!ensureAudio()) return;
+    const begin = () => {
+      if (!running || !audioCtx || audioCtx.state !== 'running') return;
+      noteN = 0;
+      nextT = audioCtx.currentTime + 0.005;
+      scheduler();
+    };
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().then(begin).catch(err => console.warn('[PocketClick] Audio resume failed:', err));
+    } else {
+      begin();
+    }
+  }
   function stopMet()  { if (timerId) { clearTimeout(timerId); timerId = null; } }
+
+  // Wake the audio engine on pointer-down, before the click/tap toggles playback.
+  // This moves browser AudioContext startup latency ahead of the actual start command.
+  function primeAudio() {
+    if (!ensureAudio()) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  }
 
   // ── VISUAL ─────────────────────────────────────────────────────────────────
   let flashT = null;
@@ -1543,6 +1563,9 @@ html.low-perf .stage-bpm-num {
   // ── STAGE MODE ────────────────────────────────────────────────────────────
   const stageOverlay    = document.getElementById('stageOverlay');
   const stageBigCircle  = document.getElementById('stageBigCircle');
+  [circle, playBtn, stageBigCircle].forEach(el => {
+    if (el) el.addEventListener('pointerdown', primeAudio, { passive: true });
+  });
   const stageBpmNum     = document.getElementById('stageBpmNum');
   const stageSongName   = document.getElementById('stageSongName');
   const stageBandName   = document.getElementById('stageBandName');
@@ -1672,9 +1695,15 @@ html.low-perf .stage-bpm-num {
     } catch(e) { /* ignore */ }
   }
 
-  // Run perf check on first user interaction (needs DOM ready + real thread)
-  document.addEventListener('touchstart', checkPerf, { once: true, passive: true });
-  document.addEventListener('click',      checkPerf, { once: true });
+  // Run the optional graphics benchmark only after the interface has settled.
+  // Never perform forced layout/reflow work during the first metronome tap.
+  window.setTimeout(() => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(checkPerf, { timeout: 2500 });
+    } else {
+      window.setTimeout(checkPerf, 1500);
+    }
+  }, 2500);
 
   // Patch doFlash to also flash stage circle
   function doFlash() {
