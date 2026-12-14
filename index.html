@@ -582,9 +582,9 @@ html.low-perf .stage-bpm-num {
 }
 
 
-/* Return link to Batterista Online Tools */
-.bo-tools-back{display:block;width:max-content;max-width:100%;margin:28px auto 18px;padding:8px 12px;color:rgba(190,201,216,.68)!important;text-decoration:none!important;font-family:inherit;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.01em;opacity:.82;transition:opacity .18s ease,color .18s ease}
-.bo-tools-back:hover{opacity:1;color:#e5edf7!important}
+/* Tools navigation button */
+.bo-tools-back{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:11px;padding:9px 15px;border:1px solid rgba(95,141,255,.28);border-radius:11px;background:linear-gradient(135deg,rgba(95,141,255,.13),rgba(95,141,255,.06));color:#b9ccf4!important;text-decoration:none!important;font-family:inherit;font-size:12px;font-weight:650;line-height:1.2;letter-spacing:.01em;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.bo-tools-back:hover{background:rgba(95,141,255,.2);border-color:rgba(95,141,255,.48);color:#e5edff!important;transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -703,7 +703,7 @@ html.low-perf .stage-bpm-num {
       </div>
     </div>
 
-    <div class="footer-link">Pocket Click - uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" rel="noopener">Batterista Online</a></div>
+    <div class="footer-link">Pocket Click - uno strumento gratuito prodotto da <a href="https://www.batterista.online" target="_blank" rel="noopener">Batterista Online</a><br><a class="bo-tools-back" href="https://www.batterista.online/tools">← Torna ai Tools</a></div>
 
   </div>
 
@@ -1843,7 +1843,5 @@ html.low-perf .stage-bpm-num {
 })();
 </script>
 
-
-<a class="bo-tools-back" href="https://www.batterista.online/tools">← Torna ai Tools</a>
 </body>
 </html>
